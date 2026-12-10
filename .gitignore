@@ -1,0 +1,10 @@
+previews/
+exports/
+references/*.mp4
+analysis/*.jpg
+analysis/*.png
+analysis/listen.*
+audio/*
+*.blend1
+__pycache__/
+
