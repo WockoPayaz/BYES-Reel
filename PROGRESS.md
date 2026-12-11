@@ -87,3 +87,19 @@ The organizer subsequently supplied the approved script and selected the audio d
 Built the porch party, planner desk, three winter-break corners, practice trading terminal, NAP BRICK photo booth and parcel-catch registration set. Each editable Blender set is under scenes/reel. The branded Pass 3 CartCraft file supplies the packing sequence. Character collections are appended from the approved packed cast. The full reel uses global frame numbers except for the CartCraft source, where local frame 1 maps to reel frame 375.
 
 Rendered the camera checks and revised the porch skyline, cutaway props, trading display, catalog proof, photo counter and the height of the caught carton. The revised catch reveals the late dancer’s smile above the shipping label.
+
+## Pass 5 · Complete preview for approval
+
+The full audiovisual preview is [BYES-Reel-preview.mp4](previews/reel/BYES-Reel-preview.mp4). It is 288 × 512 H.264 with stereo AAC at 24 fps, 629 frames (26.208333 seconds). [All eight scene clips](previews/reel/scenes/) and the [17-cue contact sheet](previews/reel/shot-contact-sheet.jpg) use the same edit. The last sheet entry is the continued registration-label take. Full renders, intermediate PNGs, the mix and the supplied audio remain local.
+
+The NAP BRICK travels from the winter-break bed to the marketing shoot and store listing. The late dancer keeps the crooked hat and pink 07 jersey. The other guests have different costumes. The trading terminal, marketing shoot and CartCraft listing appear during their respective introductions. The twelve picture contacts are F80/85/90, F251/256/261, F344/349/354 and F419/424/429. The existing narration includes “Register for BYES now.” The label occupies F491–629 (5.79 seconds) with the logo, date, CTA, team size and URL around a reserved caption band.
+
+### Source and render workflow
+
+Run scripts/render_reel.py with the bundled Python from the project directory. It uses the Blender installation at D:/Blender, builds missing set files, and resumes missing or incomplete PNGs. Use --checks for representative shot frames. To regenerate a changed set and all its frames, use --scene N --build. Set 6 reads the approved Pass 3 packing file. Set 2 spans both the exception and checklist sequences. The eight editorial scene previews are split by the approved storyboard. The static close-up of the shipping label reuses one clean render while its captions advance.
+
+Run scripts/assemble_reel.py to apply the locked caption CSV and mux previews against the exact PCM excerpts from previews/pass3/Full mix.wav. Keep the local mix available when rebuilding from Git. Source prints, animation keys, cameras, props and lights are editable. Review copies of the contact sheet and selected captioned images are version controlled.
+
+### Verification and approval
+
+Reviewed camera checks across every cut and the repeated actions. Changed the checklist angle to expose the ticks, timed the hero’s duck after the third shutter contact, and masked the crouch with the booth apron. Independently decoded the combined export and all scene clips. Counts were 629 for the reel and 52, 20, 49, 60, 103, 90, 82 and 173 for the clips. Zero-lag correlation between decoded preview audio and the approved mix at 16 kHz mono was 0.99985. Final 1080 × 1920 rendering awaits preview approval. Publication clearance for the supplied audio remains open.

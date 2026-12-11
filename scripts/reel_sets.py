@@ -86,6 +86,17 @@ if num==1:
     sign('WINTER SOCIAL',4,6.25,8)
     for i,(x,y) in enumerate([(-3.7,1.9),(0,2.4),(3.6,2),(-5,-.1),(4.7,-.4),(-1.8,-.8),(1.6,-1)]):
         r,h,arms,legs=actor(1 if i%2==0 else 2,(x,y,.2),2)
+        if i<5:
+            tone=('red','blue','gold','mint','plum')[i]
+            torso=next(o for o in r.children_recursive if o.name.startswith('Torso'))
+            for o in r.children_recursive:
+                if o.name.startswith(('Shirt','Sleeve','Printed cotton','Folded brim','Knit crown')):
+                    o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(material(tone))
+                if o.name.startswith(('Crooked party hat','Pom')):o.hide_render=True
+            if i%2==0:
+                block('Side sweep',(0,.06,1.03),(1.48,1.36,.4),'wood' if i==0 else 'ink',h)
+            for level in (.43,.58):
+                block('Club stripe',(0,-.485,level),(1.84,.019,.068),'cream',torso)
         for f in range(-8+i%3*3,62,5):
             a=(-1)**((f+8-i%3*3)//5)
             rot(r,f,0,a*5,a*8);key(r,'location',f,(x+.13*a,y,.23+.17*(a+1)))
@@ -127,7 +138,7 @@ if num==2:
     for x in (-2.65,2.55):
         for j,col in enumerate(('red','navy','mint')):
             block('Study manual',(x,-1.1,2.1+.14*j),(.91,.61,.14),col)
-    cam(53,(.8,-8,4.9),(0,0,3.8),38);cam(73,(-2.9,-5.6,4.7),(-.64,-.94,2.97),36)
+    cam(53,(.8,-8,4.9),(0,0,3.8),38);cam(73,(1.45,-5.5,4.62),(-.75,-1.13,2.95),36)
 if num==3:
     room('blue')
     for x in (0,12):block('Couch',(x,.3,1.1),(4.9,2.3,1),'green');block('Backrest',(x,1.27,2.15),(5,.5,2),'mint')
@@ -181,7 +192,7 @@ if num==5:
     g=empty('Sunglasses',(0,0,0));glasses(g,(0,0,0),1.25)
     key(g,'scale',348,(0,)*3);key(g,'scale',349,(1,)*3)
     key(g,'location',349,(0,-.72,4.55));key(g,'location',353,(0,-.72,4.55));key(g,'location',354,(.68,-1.92,3))
-    key(r,'location',352,(0,0,0));key(r,'location',354,(0,0,-2.25))
+    key(r,'location',354,(0,0,0));key(r,'location',357,(0,0,-2.25))
     for j,f in enumerate((344,349,354)):
         rot(arms[0],f-2,-87);rot(arms[0],f,-39);rot(arms[1],f,-80,-15,j*7)
         key(shutter,'scale',f-1,(1,)*3);key(shutter,'scale',f,(1,1,.62));key(shutter,'scale',f+2,(1,)*3)
@@ -226,5 +237,7 @@ s.render.resolution_x=288;s.render.resolution_y=512;s.render.resolution_percenta
 s.frame_start=first;s.frame_end=last;s.frame_set(first)
 s.render.filepath='//../../previews/reel/frames/f';s.render.image_settings.file_format='PNG'
 bpy.ops.wm.save_as_mainfile(filepath=str(folder/f'Scene-{num:02}.blend'))
+
+
 
 
