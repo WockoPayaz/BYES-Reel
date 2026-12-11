@@ -41,3 +41,9 @@ node_modules/
 /references/*.mov
 /references/*.mkv
 /references/*.webm
+
+# Full-reel review selects
+!/previews/reel/
+/previews/reel/*
+!/previews/reel/shot-contact-sheet.jpg
+!/previews/reel/review-F*.jpg

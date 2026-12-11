@@ -81,3 +81,9 @@ Review the hand silhouette, stamp contact, third-stroke reveal, reaction timing 
 
 The organizer subsequently supplied the approved script and selected the audio direction. The Pass 2 handoff above supersedes the original voice and concept review plan.
 
+
+## Pass 4 · Full reel environments
+
+Built the porch party, planner desk, three winter-break corners, practice trading terminal, NAP BRICK photo booth and parcel-catch registration set. Each editable Blender set is under scenes/reel. The branded Pass 3 CartCraft file supplies the packing sequence. Character collections are appended from the approved packed cast. The full reel uses global frame numbers except for the CartCraft source, where local frame 1 maps to reel frame 375.
+
+Rendered the camera checks and revised the porch skyline, cutaway props, trading display, catalog proof, photo counter and the height of the caught carton. The revised catch reveals the late dancer’s smile above the shipping label.
