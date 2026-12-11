@@ -54,3 +54,9 @@ node_modules/
 !/previews/pass6/before-after.jpg
 !/previews/pass6/shot-contact-sheet.jpg
 !/previews/pass6/review-F*.jpg
+
+# Module redesign review stills
+!/previews/pass61/
+/previews/pass61/*
+!/previews/pass61/shot-contact-sheet.jpg
+!/previews/pass61/review-F*.jpg

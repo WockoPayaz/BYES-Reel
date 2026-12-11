@@ -4,8 +4,9 @@ from pathlib import Path
 from itertools import groupby
 R=Path(__file__).resolve().parents[1]
 B='D:/Blender/blender.exe'
-polished='--pass6' in sys.argv
-version='pass6' if polished else 'reel'
+redesign='--pass61' in sys.argv
+polished='--pass6' in sys.argv or redesign
+version='pass61' if redesign else 'pass6' if polished else 'reel'
 out=R/'previews'/version;frames=out/'frames';frames.mkdir(exist_ok=True,parents=True)
 segments=[(1,52),(53,121),(122,181),(182,284),(285,374),(375,456),(457,629)]
 checks=[10,32,65,87,130,145,167,207,269,308,358,397,419,435,472,512,595]
@@ -19,15 +20,20 @@ def complete(frame):
         return stream.read(4)==b'IEND'
 selected=int(sys.argv[sys.argv.index('--scene')+1]) if '--scene' in sys.argv else None
 for n,(a,b) in enumerate(segments,1):
+    if redesign and n not in (4,5,6):continue
     if selected and n!=selected:continue
     project=R/'scenes'/version/f'Scene-{n:02}.blend'
-    if n==6:
+    if redesign:
+        if not project.exists() or '--build' in sys.argv:
+            run(['--factory-startup','--python-exit-code',1,'--python',R/'scripts/reel_sets.py','--','--pass61',n],f'build-{n}.log')
+    elif n==6:
         source=R/'scenes/pass3/CartCraft.blend'
         if not polished:project=source
         elif not project.exists() or '--build' in sys.argv:
             run([source,'--python-exit-code',1,'--python',R/'scripts/pass6_packing.py'],f'build-{n}.log')
     elif not project.exists() or '--build' in sys.argv:
         run(['--factory-startup','--python-exit-code',1,'--python',R/'scripts/reel_sets.py','--',*(['--pass6'] if polished else []),n],f'build-{n}.log')
+    if '--build-only' in sys.argv:continue
     requested=[f for f in range(a,b+1) if '--checks' not in sys.argv or f in checks]
     missing=[f for f in requested if '--build' in sys.argv or not complete(f) or (polished and (frames/f'f{f:04}.png').stat().st_mtime < project.stat().st_mtime)]
     for _,group in groupby(enumerate(missing),lambda pair:pair[1]-pair[0]):

@@ -6,9 +6,15 @@ R=Path(__file__).resolve().parents[1]
 num=int(sys.argv[-1])
 folder=R/'scenes/reel'
 polished='--pass6' in sys.argv
+redesign='--pass61' in sys.argv
 if polished:folder=R/'scenes/pass6'
+if redesign:folder=R/'scenes/pass61'
 folder.mkdir(exist_ok=True)
-bpy.ops.wm.read_factory_settings(use_empty=True)
+packing_revision=redesign and num==6
+if packing_revision:
+    bpy.ops.wm.open_mainfile(filepath=str(R/'scenes/pass6/Scene-06.blend'))
+else:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
 ranges=[(1,52),(53,121),(122,181),(182,284),(285,374),(375,456),(457,629)]
 first,last=ranges[num-1]
@@ -162,7 +168,7 @@ if num==3:
     block('Bedside table',(7.9,.9,1.0),(1.05,1.1,1.96),'wood')
     block('Night light',(7.9,.9,2.32),(.64,.62,.67),'gold')
     cam(122,(-3,-7,4),(-1,-.3,2.9),30);cam(137,(6,-3.1,8),(6,.2,2),36);cam(156,(10.8,-5.4,3.86),(11.6,-.35,3.5),37)
-if num==4:
+if num==4 and not redesign:
     room('night');desk();r,h,arms,_=actor(0,(0,0,0));rot(h,182,10,-5);rot(h,215,15,0,-18)
     sign('INVESTOMANIA',4,5.98,7)
     def monitor(x,y,z):
@@ -183,7 +189,7 @@ if num==4:
     for f,a in [(182,-56),(190,-74),(203,-65),(214,-48)]:rot(arms[1],f,a)
     for x in (-2.8,2.8):block('Terminal speaker',(x,-.75,2.37),(.4,.45,.75),'navy')
     cam(182,(2,-7.4,4.1),(.36,-.85,3.4),34);cam(244,(0,-10.8,4.4),(0,0,3.68),33)
-if num==5:
+if num==5 and not redesign:
     room('pink');desk();r,h,arms,_=actor(0,(0,0,0));sign('MARKETING MADNESS',4,5.9,8)
     block('Product plinth',(.68,-1.55,2.18),(1.9,1.2,.34),'gold')
     pillow=block('NAP BRICK',(.68,-1.55,2.91),(1.68,.65,1.15),'mint')
@@ -231,14 +237,18 @@ if num==7:
     key(carton,'location',470,(0,-1.52,2.43))
     block('Kraft face',(12,0,3.3),(6,.28,8),'wood');card(12,-.155,3.38,3.2)
     cam(457,(.9,-9.7,4.74),(0,-.45,3.49),34);cam(491,(12,-7.23,3.38),(12,0,3.38),40)
-light((-3,-6,8),(0,0,3),900,(1,.86,.71),4);light((4,-4,6),(0,0,3),560,(.83,.88,1),4)
-if num in (3,7):light((12,-5,7),(12,0,3),920,(1,.95,.87),4)
-s.world=bpy.data.worlds.new('Ambient');s.world.color=(.036,.046,.098) if num==1 else (.18,.18,.20)
-s.render.engine='BLENDER_EEVEE';s.eevee.taa_render_samples=16;s.view_settings.view_transform='Standard'
-s.render.resolution_x=288;s.render.resolution_y=512;s.render.resolution_percentage=100;s.render.fps=24
-s.frame_start=first;s.frame_end=last;s.frame_set(first)
-s.render.filepath='//../../previews/reel/frames/f';s.render.image_settings.file_format='PNG'
+if not packing_revision:
+    light((-3,-6,8),(0,0,3),900,(1,.86,.71),4);light((4,-4,6),(0,0,3),560,(.83,.88,1),4)
+    if num in (3,7):light((12,-5,7),(12,0,3),920,(1,.95,.87),4)
+    s.world=bpy.data.worlds.new('Ambient');s.world.color=(.036,.046,.098) if num==1 else (.18,.18,.20)
+    s.render.engine='BLENDER_EEVEE';s.eevee.taa_render_samples=16;s.view_settings.view_transform='Standard'
+    s.render.resolution_x=288;s.render.resolution_y=512;s.render.resolution_percentage=100;s.render.fps=24
+    s.frame_start=first;s.frame_end=last;s.frame_set(first)
+    s.render.filepath='//../../previews/reel/frames/f';s.render.image_settings.file_format='PNG'
 if polished:
     from runpy import run_path
     run_path(str(R/'scripts/pass6_staging.py'),init_globals=globals())
+if redesign:
+    from runpy import run_path
+    run_path(str(R/'scripts/module_scenes.py'),init_globals=globals())
 bpy.ops.wm.save_as_mainfile(filepath=str(folder/f'Scene-{num:02}.blend'))

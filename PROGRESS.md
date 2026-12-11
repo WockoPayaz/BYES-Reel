@@ -1,6 +1,6 @@
 # BYES reel • 11 December 2026
 
-**Pass 6 is ready for picture and sound review.** The [540 × 960 preview](previews/pass6/BYES-Reel-pass6.mp4) uses the supplied Tradesmania pickup. Compare it with the [previous reel](previews/reel/BYES-Reel-preview.mp4) at the same timecode. Full-resolution delivery awaits approval.
+**Pass 6.1 is ready for module review.** The [540 × 960 reel](previews/pass61/BYES-Reel-pass6.1.mp4) replaces the three competition sequences. The [Pass 6 reel](previews/pass6/BYES-Reel-pass6.mp4) remains available for comparison. Full-resolution delivery awaits approval.
 
 ## Pass 3 review files
 
@@ -136,3 +136,18 @@ The [local stereo mix](previews/pass6/Full%20mix.wav) uses the same music and Hu
 Run `scripts/pass3_audio.py --pass6` for the mix, `scripts/render_reel.py --pass6` to resume the 540 × 960 frames, and `scripts/assemble_reel.py --pass6` for captions, clips and review images. To rebuild an edited scene, pass `--scene N --build` to the renderer. The before-and-after sheet uses the local Pass 5 captioned frames. The approved Pass 3 timeline remains the record of the original narration.
 
 The review compared decoded shot sequences with both supplied references, including the party-to-desk cut, prop contacts, product reveal and parcel catch. All eight encoded clips were decoded and checked against their expected frame counts. The reference footage, recordings, intermediate frames and full audiovisual exports stay local. The next decision is approval of the preview for the 1080 × 1920 render.
+
+## Pass 6.1 · Competition activities · 12 December 2026
+
+| Clip | Narration setup | Huss actions in reel frames |
+|---|---|---|
+| [Tradesmania](previews/pass61/scenes/05-Tradesmania.mp4) · F182–284 | One fixed paper-trading workstation shows BTC/USD candlesticks and an EUR/USD forex quote. The trader follows the candles with a crosshair. | F251 draws the uptrend support line. F256 marks the breakout. F261 fills the simulated buy. The annotations stay on the chart to explain the trade. |
+| [Marketing Madness](previews/pass61/scenes/06-Marketing-Madness.mp4) · F285–374 | A fictional citrus soda brand, TILT, ran a “Beverage.” ad. A falling sales chart and $30 remaining establish the agency brief. | F344 isolates the failed ad and its cost constraint. F349 completes the pull-cord print stroke over the failed layout. F354 opens the pitch to the client with “Crack the zest.” and a single $30 post. |
+| [CartCraft](previews/pass61/scenes/07-CartCraft.mp4) · F375–456 | The same can appears beside its branded online store, with a $3 price, $1 unit cost and a paid order for one. The camera moves from the listing to fulfillment. | F419, F424 and F429 keep the three approved stamp contacts. A belt carries in full-size TILT cases. The top case slides free before tipping toward the returning dancer. |
+
+The product, campaign budget and store figures are fictional props. The [contact sheet](previews/pass61/shot-contact-sheet.jpg) covers the full cut. The three module clips have 103, 90 and 82 frames. Captions retain their wording and timing. They sit at 72% of frame height over the charts, ads and store introduction, then return to 58% for the packing close-up to clear the stamp.
+
+The [editable Blender scenes](scenes/pass61/) contain the packed chart, print and storefront artwork. The artwork can be rebuilt with `scripts/module_prints.py`. Run `scripts/render_reel.py --pass61` for missing or stale module frames and add `--scene N --build` to rebuild an individual scene. Run `scripts/assemble_reel.py --pass61 --modules-only` to review the modules, then `scripts/assemble_reel.py --pass61` for the complete edit. The assembly uses the local Pass 6 frame sequence, approved stereo mix and export.
+
+The geometry check runs in Blender on each scene with `--python-exit-code 1 --python scripts/check_module_contacts.py`. It checks limbs against nearby props throughout each sequence, the released carton against its support, and the stamp pad height at each strike. The full edit uses the Pass 6 AAC stream and carries forward the original picture frames outside F182–456. Publication clearance for the sourced audio and approval for the high-resolution render remain open.
+Decoded all 629 frames of the assembled 540 × 960 preview at 24 fps. The 354 captioned source frames outside the revised modules matched Pass 6 byte for byte. The extracted AAC streams also matched byte for byte, preserving the narration pickup, music automation and all twelve Huss onsets.
