@@ -1,6 +1,44 @@
 # BYES reel • 11 December 2026
 
-**Pass 1 delivered for visual review.** Five seconds of editable CartCraft packing practice. The three work beats and one reaction are a visual audition. Story concept, script and audio remain open.
+**Pass 3 delivered for audiovisual review.** Pass 2 was approved, including the printed red tie, NAP BRICK product and returning dancer. Full production awaits review of the new CartCraft sequence.
+
+## Pass 3 review files
+
+| Deliverable | Location |
+|---|---|
+| Preliminary full audio mix | [Full mix.wav](previews/pass3/Full%20mix.wav) |
+| CartCraft audiovisual prototype | [CartCraft.mp4](previews/pass3/CartCraft.mp4) |
+| Master line times, pauses and twelve sound markers | [Audio timeline](planning/pass3/audio-timeline.md) |
+| Revised editorial documents | [Storyboard](planning/pass3/storyboard.md), [frame-accurate shot list](planning/pass3/shot-list.csv), [word captions](planning/pass3/caption-cues.csv) |
+| Editable cast and character tests | [Cast.blend](assets/pass3/Cast.blend), [standing](previews/pass3/pose_0001.png), [turn and gesture](previews/pass3/pose_0016.png), [seated](previews/pass3/pose_0036.png) |
+| Editable packing scene | [CartCraft.blend](scenes/pass3/CartCraft.blend), frames 1–82 correspond to full reel 375–456 |
+| Reference / Pass 1 / Pass 3 comparisons | [Stamp contact](previews/pass3/comparison-contact.jpg), [tower reaction](previews/pass3/comparison-tower.jpg) |
+| Representative frames | [Listing](previews/pass3/still-F378.png), [stamp](previews/pass3/still-F419.png), [reaction](previews/pass3/still-F435.png) |
+
+### Audio findings and timing
+
+The master is 19.200 seconds of mono speech. A local independent transcription recovered nine phrases, including an extra “now” in “Register for BYES now.” The new mix and caption sheet retain it. The approved script remains in planning/script.md. A quiet section of the master from 3.0–3.5 s measures about −62 dBFS RMS. Searches for the isolated triplet and a one-second music excerpt in the master had low maximum normalized correlations (0.12 and 0.19). Together with the phrase structure, this supports treating it as narration.
+
+The supplied SFX contains a repeated rapid triple. The first complete triple is used four times. Four 1.5-second inserts at quiet positions preserve all narration samples. The preliminary full mix is 48 kHz stereo PCM, 629 picture frames, −14.6 LUFS integrated and −1.2 dBTP. The short music source is crossfaded across loop junctions. The end includes a label-reading tail. Word boundaries are acoustic estimates rounded to exact 24 fps edit frames. Keep the sourced audio under publication-rights review.
+
+### Visual findings and source use
+
+The burger reference places block hands close to the lens and lets stacked parcels interrupt the face silhouette. Its dark fascia and saturated upper wall separate the cap from the room. The revised hero uses an approximately 2:1:2 torso, straight single-piece limb movement, a rolled head edge, packed curved face prints and a painted cobalt shirt with a red tie. The dancer and sleeper share the same pivots and have distinct clothing, headwear and expressions. Append a named collection from the cast library. The head’s expression property selects focus, shock, smile, blink or sleep. The library timeline demonstrates standing, head turns, repeated work poses and sitting.
+
+The opening shows the NAP BRICK order and the packing counter before speech starts. The third hit creates the tall stack and the top carton travels toward the lens for the planned reverse-angle catch. Compare the reference contact and tower plates for remaining differences: the prototype has a brighter front key and more regular taped-carton spacing. The final guest catch and the other modules remain storyboarded. Investomania opens on its labeled candle-chart terminal and Marketing Madness on a labeled tabletop product shoot.
+
+### Rebuild and verification
+
+The pass3 scripts in scripts/ cover print artwork, local narration alignment and mixing, Blender construction, and final composition. Generate the prints before building the cast and scene. Run the scene builder in a fresh background Blender process. Render the 82 frames to previews/pass3/frames, then run pass3_edit.py. The edit reads the approved Pass 2 documents and writes revised copies under planning/pass3. The composer burns the word cues into review frames and muxes the exact PCM excerpt with FFmpeg. The clean scene and clean PNGs remain independently editable. Render configuration is Eevee at 432 × 768, 96 samples, 24 fps. The finished H.264/AAC file decoded through all 82 frames. The Pass 1 scene, rig and scripts match their original Git versions.
+
+**Review point.** Assess the character and lighting against the two comparison plates, listen for the three contacts at local frames 45, 50 and 55, and review the supplied CTA wording discrepancy before full production.
+
+## Pass 2 handoff
+
+- Approved wording and effect placements are in [the script](planning/script.md). The [storyboard](planning/storyboard.md) and [CSV shot list](planning/shot-list.csv) cover eight scenes and twelve individual impacts in a provisional 28.05 seconds. The [asset list](planning/asset-list.md) separates reuse, refinement and new construction.
+- The [narration-only text](audio/narration-text.txt) and [segmented recording guide](audio/narration-segments.md) are ready for manual generation. The supplied originals are `audio/background_music.mp3` and `audio/huss-huss-huss.mp3`. Voice selection and audio identification are closed. Narration delivery, final timing and promotional usage clearance remain pending.
+- Storyboard decisions awaiting review include the printed red tie, the pillow product, the returning party guest and the registration label on the carton. The label omits optional time-sensitive offers. Confirm registration is open on the actual publication date.
+- **Pass 3** refines the protagonist, expressions, poses, lighting and reference-accurate rendering in new working files. **Pass 4** builds sets and props from the reviewed board. **Pass 5** blocks the full animatic against delivered narration and Huss markers. **Pass 6** polishes approved shots. **Pass 7** completes audio and captions. **Pass 8** checks promotional accuracy, rights, phone readability and final export.
 
 ## Review files
 
@@ -37,9 +75,9 @@ From the project directory in PowerShell:
 
 The builder regenerates the named source files. Save hand-edited variants under a new name before rebuilding. To revise a shot, use -s and -e before -a to restrict the rendered frame range. Then rerun the compositor. Full-resolution target after approval is 1080 × 1920 H.264 with AAC.
 
-## Outstanding
+## Pass 1 review notes (historical)
 
 Review the hand silhouette, stamp contact, third-stroke reveal, reaction timing and caption size on a phone. The framing test does not include a crowd or a walking cycle. The exact voice and music remain unidentified. Free-plan voice takes are internal comparisons only. Audio identification limits and commercial alternatives are in analysis/audio.md.
 
-Pass 2 begins after prototype review. Compare the user's two short voice takes, select one of three story concepts, then approve the complete script and audio direction. Recheck event dates and registration with current organizer information before drafting final promotional copy. The current prototype makes no registration, price, venue or prize claims.
+The organizer subsequently supplied the approved script and selected the audio direction. The Pass 2 handoff above supersedes the original voice and concept review plan.
 

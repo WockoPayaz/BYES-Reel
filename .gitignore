@@ -5,6 +5,39 @@ analysis/*.jpg
 analysis/*.png
 analysis/listen.*
 audio/*
+!audio/narration-text.txt
+!audio/narration-segments.md
 *.blend1
 __pycache__/
 
+
+# Keep only representative review images
+!/previews/
+/previews/*
+!/previews/still-*.png
+!/previews/pass3/
+/previews/pass3/*
+!/previews/pass3/still-F*.png
+!/previews/pass3/pose_*.png
+!/previews/pass3/comparison-*.jpg
+!/previews/pass3/BYES-shirt-review.png
+
+# Credentials and local caches
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials.json
+secrets.json
+.aws/
+.cache/
+.pytest_cache/
+node_modules/
+*.py[cod]
+*.tmp
+*.log
+/analysis/pass3/*.jpg
+/references/*.mov
+/references/*.mkv
+/references/*.webm
