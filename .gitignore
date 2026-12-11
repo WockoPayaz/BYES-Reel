@@ -47,3 +47,10 @@ node_modules/
 /previews/reel/*
 !/previews/reel/shot-contact-sheet.jpg
 !/previews/reel/review-F*.jpg
+
+# Pass 6 review images
+!/previews/pass6/
+/previews/pass6/*
+!/previews/pass6/before-after.jpg
+!/previews/pass6/shot-contact-sheet.jpg
+!/previews/pass6/review-F*.jpg

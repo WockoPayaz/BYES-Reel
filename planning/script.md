@@ -6,7 +6,7 @@ Except him.
 Huss. Huss. Huss.
 
 While everyone else is wasting their winter break…
-he is preparing to trade in Investomania.
+he is preparing to trade in Tradesmania.
 
 Huss. Huss. Huss.
 

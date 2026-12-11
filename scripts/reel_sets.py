@@ -5,6 +5,8 @@ from mathutils import Vector
 R=Path(__file__).resolve().parents[1]
 num=int(sys.argv[-1])
 folder=R/'scenes/reel'
+polished='--pass6' in sys.argv
+if polished:folder=R/'scenes/pass6'
 folder.mkdir(exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
@@ -236,8 +238,7 @@ s.render.engine='BLENDER_EEVEE';s.eevee.taa_render_samples=16;s.view_settings.vi
 s.render.resolution_x=288;s.render.resolution_y=512;s.render.resolution_percentage=100;s.render.fps=24
 s.frame_start=first;s.frame_end=last;s.frame_set(first)
 s.render.filepath='//../../previews/reel/frames/f';s.render.image_settings.file_format='PNG'
+if polished:
+    from runpy import run_path
+    run_path(str(R/'scripts/pass6_staging.py'),init_globals=globals())
 bpy.ops.wm.save_as_mainfile(filepath=str(folder/f'Scene-{num:02}.blend'))
-
-
-
-

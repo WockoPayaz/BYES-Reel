@@ -3,13 +3,15 @@ import csv
 import json
 import math
 import subprocess
+import sys
 import wave
 from pathlib import Path
 import numpy as np
-from pocketsphinx import Decoder
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "previews/pass3"
+polish = "--pass6" in sys.argv
+OUT = ROOT / ("previews/pass6" if polish else "previews/pass3")
+OUT.mkdir(parents=True,exist_ok=True)
 PLAN = ROOT / "planning/pass3"
 PLAN.mkdir(exist_ok=True)
 FF = r"C:\Program Files\Krita (x64)\bin\ffmpeg.exe"
@@ -20,6 +22,28 @@ def decode(name, rate, channels):
     return np.frombuffer(raw, "<f4").reshape(-1, channels)
 
 speech = decode("master.mp3", RATE, 1)
+if polish:
+    # Replace only the module name inside the original line. Keep the natural
+    # attack and decay of the supplied take and the master on both sides.
+    speech = speech.copy()
+    take = decode("tradesmania.mp3", RATE, 1)
+    noun = take[round(.105*RATE):round(.945*RATE)].copy()
+    start, end = round(7.38*RATE), round(8.44*RATE)
+    original = speech[start:end].copy()
+
+    def active_rms(samples):
+        hops = samples[:len(samples)//480*480].reshape(-1,480)
+        power = np.mean(hops*hops,axis=1)
+        return np.sqrt(np.mean(power[power > 10**(-42/10)]))
+
+    noun *= active_rms(original) / active_rms(noun)
+    fade = round(.010*RATE)
+    ramp = np.linspace(0,1,fade)[:,None]
+    replacement = np.zeros_like(original)
+    replacement[:len(noun)] = noun
+    replacement[:fade] = original[:fade]*(1-ramp) + replacement[:fade]*ramp
+    replacement[-fade:] = original[-fade:]*ramp
+    speech[start:end] = replacement
 fx = decode("huss-huss-huss.mp3", RATE, 2)
 music = decode("background_music.mp3", RATE, 2)
 # Insert at silent source samples, retaining every decoded narration sample.
@@ -57,16 +81,33 @@ bed=music.copy()
 while len(bed)<len(mix):
     ramp=np.linspace(0,1,overlap)[:,None]
     bed=np.concatenate([bed[:-overlap],bed[-overlap:]*(1-ramp)+music[:overlap]*ramp,music[overlap:]])
-bed=bed[:len(mix)]*.13
+if polish:
+    # Keep speech forward. Ease the bed up through the natural gaps and each triple.
+    seconds=np.arange(len(mix))/RATE
+    gain=np.full(len(mix),.55)
+    for group in hits:
+        a,b=group[0],group[-1]
+        swell=np.interp(seconds,[a-.34,a-.05,b+.14,b+.52],[0,1,1,0])
+        gain+=(1.42-.55)*(.5-.5*np.cos(np.pi*swell))
+    gain+=.09*np.clip((seconds-24.85)/.35,0,1)
+    bed=bed[:len(mix)]*gain[:,None]
+else:
+    bed=bed[:len(mix)]*.13
 bed[-RATE:]*=np.linspace(1,0,RATE)[:,None]
 mix+=bed
-mix*=min(10**(5.6/20),.94/np.max(np.abs(mix)))
+mix*=min(10**(5.6/20),(.84 if polish else .94)/np.max(np.abs(mix)))
 with wave.open(str(OUT/"Full mix.wav"),"wb") as out:
     out.setparams((2,2,RATE,0,"NONE",""))
     out.writeframes((mix*32767).astype("<i2").tobytes())
 
+if polish:
+    print("Pass 6 music gains: 0.55 during voice, 1.42 during hits. Frames:",length)
+    sys.exit(0)
+from pocketsphinx import Decoder
+
 lines=(ROOT/"audio/narration-text.txt").read_text(encoding="utf-8-sig").splitlines()
-lines=[l for l in lines if l.strip()]
+# Historical Pass 3 captions describe the original, unedited master.
+lines=[l.replace("Tradesmania","Investomania") for l in lines if l.strip()]
 bounds=[(0,2.05),(2.0,3.50),(3.48,5.95),(6,8.60),(8.75,10.99),(11.05,12.6),(12.90,14.35),(14.39,16.85),(16.9,19.2)]
 texts=["in this town everyone is out partying","except him","while everyone else is wasting their winter break","he is preparing to trade in investomania","building ideas for marketing madness","mastering cartcraft","don't be like the others","register for byes","twenty second to twenty third december"]
 raw=decode("master.mp3",16000,1)
@@ -109,7 +150,3 @@ with (PLAN/"caption-cues.csv").open("w",encoding="utf-8",newline="") as f:
 summary=dict(frames=length,hits=hits,hit_frames=[[frame(t) for t in group] for group in hits],lines=timings,splices=splices)
 (PLAN/"timing.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False),encoding="utf-8")
 print(json.dumps(summary,ensure_ascii=False))
-
-
-
-

@@ -1,6 +1,6 @@
 # BYES reel • 11 December 2026
 
-**Pass 3 delivered for audiovisual review.** Pass 2 was approved, including the printed red tie, NAP BRICK product and returning dancer. Full production awaits review of the new CartCraft sequence.
+**Pass 6 is ready for picture and sound review.** The [540 × 960 preview](previews/pass6/BYES-Reel-pass6.mp4) uses the supplied Tradesmania pickup. Compare it with the [previous reel](previews/reel/BYES-Reel-preview.mp4) at the same timecode. Full-resolution delivery awaits approval.
 
 ## Pass 3 review files
 
@@ -103,3 +103,36 @@ Run scripts/assemble_reel.py to apply the locked caption CSV and mux previews ag
 ### Verification and approval
 
 Reviewed camera checks across every cut and the repeated actions. Changed the checklist angle to expose the ticks, timed the hero’s duck after the third shutter contact, and masked the crouch with the booth apron. Independently decoded the combined export and all scene clips. Counts were 629 for the reel and 52, 20, 49, 60, 103, 90, 82 and 173 for the clips. Zero-lag correlation between decoded preview audio and the approved mix at 16 kHz mono was 0.99985. Final 1080 × 1920 rendering awaits preview approval. Publication clearance for the supplied audio remains open.
+
+## Pass 6 · Creative, animation and audio polish
+
+The reel runs 629 frames at 24 fps (26.208 seconds). Review the [trading scene](previews/pass6/scenes/05-Tradesmania.mp4), [all eight scene clips](previews/pass6/scenes/), [shot contact sheet](previews/pass6/shot-contact-sheet.jpg) and [matched before-and-after frames](previews/pass6/before-after.jpg). The seven editable sets are in [scenes/pass6](scenes/pass6/).
+
+| Sequence | Picture changes |
+|---|---|
+| Party | Thirteen dancers across three rows, offset arm swings and jumps, stronger colored lights, a move into the front row and a close-up of the late dancer. |
+| Except him / checklist | Tighten on the deadpan face, snap down to the three ticks, then cut back up as the next page appears. |
+| Winter break | Separate the game and controller silhouettes, reveal more of the pillow, and push toward the scrolling phone. |
+| Tradesmania | The chart cursor tracks candles during the narration. The pencil rests on its own tray. The hand winds up over the mouse, three clicks multiply the screens, and the protagonist leans around the last one. The scene builder tests pencil clearance against the screens and chart geometry on every trading frame. |
+| Marketing Madness | The protagonist compares a mint swatch with NAP BRICK before the photo shoot. Three shutter presses end with the product wearing his glasses. |
+| CartCraft | A tighter camera move follows the stamp to the carton. The wide angle catches the rising tower and its fall into the next shot. |
+| Registration | The returning dancer catches the branded carton. Its label fills the frame from F491 through F629. A clear band between the date and team size accommodates the spoken captions. |
+
+### Audio edit
+
+The original master supplies all nine lines. For N04, the edit uses 0.105–0.945 s of the organizer’s `audio/tradesmania.mp3` at its recorded speed and pitch. A level match and 10 ms fades join it to the master. Only source 7.380–8.440 s changes in the narration stem. The replacement is audible at about 8.896 s in the mix, and its [caption](planning/pass6/caption-cues.csv) runs F214–232. The organization’s name, URL, dates and all other dialogue retain their approved wording or supplied performance.
+
+| Action | Onsets in mix (s) | Contact frames |
+|---|---|---|
+| Check marks | 3.280 / 3.505 / 3.695 | 80 / 85 / 90 |
+| Trading clicks | 10.405 / 10.630 / 10.820 | 251 / 256 / 261 |
+| Product photos | 14.280 / 14.505 / 14.695 | 344 / 349 / 354 |
+| Stamps | 17.405 / 17.630 / 17.820 | 419 / 424 / 429 |
+
+The [local stereo mix](previews/pass6/Full%20mix.wav) uses the same music and Huss recording. The music gain rises smoothly from 0.55 under dialogue to 1.42 during each triplet, an 8.2 dB lift. The encoded AAC measures −15.1 LUFS integrated and −1.5 dBTP. The original recordings stay local. Publication licensing still needs verification.
+
+### Rebuild and review
+
+Run `scripts/pass3_audio.py --pass6` for the mix, `scripts/render_reel.py --pass6` to resume the 540 × 960 frames, and `scripts/assemble_reel.py --pass6` for captions, clips and review images. To rebuild an edited scene, pass `--scene N --build` to the renderer. The before-and-after sheet uses the local Pass 5 captioned frames. The approved Pass 3 timeline remains the record of the original narration.
+
+The review compared decoded shot sequences with both supplied references, including the party-to-desk cut, prop contacts, product reveal and parcel catch. All eight encoded clips were decoded and checked against their expected frame counts. The reference footage, recordings, intermediate frames and full audiovisual exports stay local. The next decision is approval of the preview for the 1080 × 1920 render.

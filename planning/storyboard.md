@@ -98,12 +98,12 @@ One thumb scrolls. The eyes follow the feed down while the head stays still. Hol
 - **Assets** · Couch return, phone and scrolling color strips.
 - **Reference** · Basketball 00:54–01:00.
 
-## Scene 5 · Investomania
+## Scene 5 · Tradesmania
 
 ### 08 · Desk converted to practice terminal · hero · 8.80–11.35 s (2.55 s)
 
-**N04** · he is preparing to trade in Investomania.  
-**Caption** · he is preparing to trade in Investomania. · Centered at 58%, one word at a time.
+**N04** · he is preparing to trade in Tradesmania.
+**Caption** · he is preparing to trade in Tradesmania. · Centered at 58%, one word at a time.
 
 He follows one candlestick with a pencil, sets the pencil down, then hovers a block hand over one oversized mouse. Eyes narrow.
 
