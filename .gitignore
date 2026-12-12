@@ -60,3 +60,8 @@ node_modules/
 /previews/pass61/*
 !/previews/pass61/shot-contact-sheet.jpg
 !/previews/pass61/review-F*.jpg
+
+!/previews/pass62/
+/previews/pass62/*
+!/previews/pass62/shot-contact-sheet.jpg
+!/previews/pass62/review-F*.jpg

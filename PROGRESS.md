@@ -1,6 +1,6 @@
-# BYES reel • 11 December 2026
+# BYES reel • 12 December 2026
 
-**Pass 6.1 is ready for module review.** The [540 × 960 reel](previews/pass61/BYES-Reel-pass6.1.mp4) replaces the three competition sequences. The [Pass 6 reel](previews/pass6/BYES-Reel-pass6.mp4) remains available for comparison. Full-resolution delivery awaits approval.
+**Pass 6.2 is ready for review.** [Watch the full preview](previews/pass62/BYES-Reel-pass6.2.mp4), [check the contact sheet](previews/pass62/shot-contact-sheet.jpg) or [compare Pass 6.1](previews/pass61/BYES-Reel-pass6.1.mp4). The 1080 × 1920 render awaits approval.
 
 ## Pass 3 review files
 
@@ -151,3 +151,23 @@ The [editable Blender scenes](scenes/pass61/) contain the packed chart, print an
 
 The geometry check runs in Blender on each scene with `--python-exit-code 1 --python scripts/check_module_contacts.py`. It checks limbs against nearby props throughout each sequence, the released carton against its support, and the stamp pad height at each strike. The full edit uses the Pass 6 AAC stream and carries forward the original picture frames outside F182–456. Publication clearance for the sourced audio and approval for the high-resolution render remain open.
 Decoded all 629 frames of the assembled 540 × 960 preview at 24 fps. The 354 captioned source frames outside the revised modules matched Pass 6 byte for byte. The extracted AAC streams also matched byte for byte, preserving the narration pickup, music automation and all twelve Huss onsets.
+
+## Pass 6.2 · Camera coverage, facial acting and registration deadline
+
+The [checklist](previews/pass62/scenes/03-Checklist.mp4) keeps its three original pencil contacts. The hand follows the pencil through the lift, and the completed page turns from its right edge to reveal the next list.
+
+[Tradesmania](previews/pass62/scenes/05-Tradesmania.mp4) opens over the trader’s shoulder at F182. The crosshair follows the candles from F203. The insert at F236 establishes the simulated buy key. The next cuts show the support line at F251, breakout at F256, hand contact at F261 and order receipt at F264. The off hand stays below the candle plot.
+
+[Marketing Madness](previews/pass62/scenes/06-Marketing-Madness.mp4) moves from the presenter to the failed TILT ad, declining sales and remaining $30. The camera holds on the press through the pull and reveal at F344 and F349. The F354 pitch frames the original proof beside the new design and the client nods. The same citrus soda carries into [CartCraft](previews/pass62/scenes/07-CartCraft.mp4).
+
+Blender was interpolating between numbered face textures. Inspecting the active face on every character in every saved set showed 47 within-scene changes in the previous edit. The revised edit has three. The client smiles at F361, the packer reacts to the tower at F434 and the returning dancer smiles at F478. Everyone else holds the expression appropriate to the activity. The rig retains its editable face choices.
+
+The [registration carton](previews/pass62/scenes/08-Registration.mp4) now reads “Registrations close 18 December” below the URL, using the former barcode space. The [close-up](previews/pass62/review-F595.jpg) retains the summit dates, team size, logo and clear caption band. The wording comes from the organizer’s Pass 6.2 brief.
+
+### Rebuild and checks
+
+The [seven editable sets](scenes/pass62/) use the Pass 6 originals for sets 1–3 and 7 and the Pass 6.1 modules for sets 4–6. Generate the registration print with scripts/registration_deadline.py. Run scripts/render_reel.py --pass62 --build to rebuild, or omit --build to resume. Run scripts/assemble_reel.py --pass62 to make the full preview, [eight scene clips](previews/pass62/scenes/) and review images. The local Pass 6 export and mix provide the approved audio.
+
+The Blender contact check passed for all three competition sets, including stamp contact at F419, F424 and F429 and clearance as the top carton slides off the stack. The master and the four Huss groups retain their frame positions. The twelve impacts fall at F80/85/90, F251/256/261, F344/349/354 and F419/424/429. Audio licensing remains open for publication.
+
+The review export runs 629 frames at 24 fps, or 26.208 seconds, at 540 × 960. The eight clips follow the same cut. The encoded audio matches the approved Pass 6.1 AAC stream byte for byte. The MP4s, audio sources and intermediate renders stay local.

@@ -4,9 +4,10 @@ from pathlib import Path
 from itertools import groupby
 R=Path(__file__).resolve().parents[1]
 B='D:/Blender/blender.exe'
+refined='--pass62' in sys.argv
 redesign='--pass61' in sys.argv
-polished='--pass6' in sys.argv or redesign
-version='pass61' if redesign else 'pass6' if polished else 'reel'
+polished='--pass6' in sys.argv or redesign or refined
+version='pass62' if refined else 'pass61' if redesign else 'pass6' if polished else 'reel'
 out=R/'previews'/version;frames=out/'frames';frames.mkdir(exist_ok=True,parents=True)
 segments=[(1,52),(53,121),(122,181),(182,284),(285,374),(375,456),(457,629)]
 checks=[10,32,65,87,130,145,167,207,269,308,358,397,419,435,472,512,595]
@@ -23,7 +24,11 @@ for n,(a,b) in enumerate(segments,1):
     if redesign and n not in (4,5,6):continue
     if selected and n!=selected:continue
     project=R/'scenes'/version/f'Scene-{n:02}.blend'
-    if redesign:
+    if refined:
+        if not project.exists() or '--build' in sys.argv:
+            parent='pass61' if n in (4,5,6) else 'pass6'
+            run([R/'scenes'/parent/project.name,'--python-exit-code',1,'--python',R/'scripts/refine_reel.py','--',n],f'build-{n}.log')
+    elif redesign:
         if not project.exists() or '--build' in sys.argv:
             run(['--factory-startup','--python-exit-code',1,'--python',R/'scripts/reel_sets.py','--','--pass61',n],f'build-{n}.log')
     elif n==6:
