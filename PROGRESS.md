@@ -1,6 +1,20 @@
 # BYES reel • 12 December 2026
 
-**Pass 6.2 is ready for review.** [Watch the full preview](previews/pass62/BYES-Reel-pass6.2.mp4), [check the contact sheet](previews/pass62/shot-contact-sheet.jpg) or [compare Pass 6.1](previews/pass61/BYES-Reel-pass6.1.mp4). The 1080 × 1920 render awaits approval.
+**Passes 7 and 8 complete.** [Final MP4](exports/BYES-Reel-Final.mp4) · [Approved Pass 6.2 preview](previews/pass62/BYES-Reel-pass6.2.mp4) · [Contact sheet](previews/pass62/shot-contact-sheet.jpg)
+
+## Passes 7 and 8 · Final render and delivery
+
+Rendered the seven approved Pass 6.2 Blender scenes at native 1080 × 1920 with 48 Eevee samples. The closing registration image holds from F491 through F629 while the word captions continue on their approved timeline. The compositor draws the original cues at full resolution with 72 px Arial Bold and a 6 px outline. Only the approved AAC audio comes from the preview.
+
+The local MP4 contains 629 frames at 24 fps (26.208 seconds), H.264 High Profile, progressive 4:2:0 and 48 kHz stereo AAC. The file is 30,219,101 bytes. Both streams decoded without errors. All frame timestamps passed, and the AAC packet hashes and timestamps matched Pass 6.2 exactly. The twelve Huss impacts remain at F80/85/90, F251/256/261, F344/349/354 and F419/424/429. Comparing all decoded frames at 270 × 480 gave a mean absolute RGB difference of 1.81 out of 255 against the approval cut. Phone-size review confirmed readable captions, URL, event dates and registration deadline.
+
+### Render or resume from the project root in PowerShell
+
+```powershell
+& "$env:USERPROFILE/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe" scripts/export_final.py
+```
+
+The command uses Pillow, Windows Arial Bold, Blender 5.3 and Krita's FFmpeg with libopenh264. Set `BLENDER` or `FFMPEG` to override the executable paths. Keep the local `previews/pass62/BYES-Reel-pass6.2.mp4` available for its approved audio. Completed native frames in `exports/native-1080p-48s/` are reused unless missing, incomplete or older than the scene. The script verifies a temporary MP4 before replacing the final file. The cache, audio and videos stay local. Publication rights for the supplied audio remain unverified.
 
 ## Pass 3 review files
 
